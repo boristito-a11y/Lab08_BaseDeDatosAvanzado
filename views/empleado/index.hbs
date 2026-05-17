@@ -1,0 +1,60 @@
+<h1>Empleados</h1>
+
+<div class="container">
+
+    <h3>
+        <a href="/empleados/create">Crear Empleado</a>
+    </h3>
+
+    <h1>Lista de Empleados</h1>
+
+    {{#if empleados}}
+
+    <table border="1">
+
+        <thead>
+
+            <tr>
+                <th>Nombres</th>
+                <th>Apellidos</th>
+                <th>Edad</th>
+                <th>Cargo</th>
+                <th>Sueldo</th>
+                <th>Correo</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {{#each empleados}}
+
+            <tr>
+
+                <td>
+                    <a href="/empleados/show/{{_id}}">
+                        {{nombres}}
+                    </a>
+                </td>
+
+                <td>{{apellidos}}</td>
+                <td>{{edad}}</td>
+                <td>{{cargo}}</td>
+                <td>{{sueldo}}</td>
+                <td>{{correo}}</td>
+
+            </tr>
+
+            {{/each}}
+
+        </tbody>
+
+    </table>
+
+    {{else}}
+
+    <div>No existen empleados.</div>
+
+    {{/if}}
+
+</div>

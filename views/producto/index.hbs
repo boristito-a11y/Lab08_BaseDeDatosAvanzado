@@ -1,0 +1,56 @@
+<h1>Productos</h1>
+
+<div class="container">
+
+    <h3>
+        <a href="/productos/create">Crear Producto</a>
+    </h3>
+
+    <h1>Lista de Productos</h1>
+
+    {{#if productos}}
+
+    <table border="1">
+
+        <thead>
+
+            <tr>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoria</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {{#each productos}}
+
+            <tr>
+
+                <td>
+                    <a href="/productos/show/{{_id}}">
+                        {{nombre}}
+                    </a>
+                </td>
+
+                <td>{{precio}}</td>
+                <td>{{stock}}</td>
+                <td>{{categoria}}</td>
+
+            </tr>
+
+            {{/each}}
+
+        </tbody>
+
+    </table>
+
+    {{else}}
+
+    <div>No existen productos.</div>
+
+    {{/if}}
+
+</div>
